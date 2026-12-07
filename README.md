@@ -6,7 +6,7 @@ An enterprise AI compliance and audit assistant that combines document retrieval
 
 ## Overview
 
-AuditFlow AI is an enterprise-grade AI compliance and audit assistant designed to automate complex, manual compliance gap analysis workflows. Organizations can upload policy guidelines and regulatory standards, index them semantically, and ask compliance questions. The system leverages a structured LangGraph orchestration flow to plan audits, retrieve text chunks, identify control gaps, perform risk assessments, recommend remediation steps, evaluate confidence thresholds, and generate persistent, downloadable audit reports.
+PolicyCheck-AI is an enterprise-grade AI compliance and audit assistant designed to automate complex, manual compliance gap analysis workflows. Organizations can upload policy guidelines and regulatory standards, index them semantically, and ask compliance questions. The system leverages a structured LangGraph orchestration flow to plan audits, retrieve text chunks, identify control gaps, perform risk assessments, recommend remediation steps, evaluate confidence thresholds, and generate persistent, downloadable audit reports.
 
 ---
 
@@ -18,7 +18,7 @@ Traditional enterprise compliance audits are manual, slow, and prone to errors. 
 
 ## Solution
 
-AuditFlow AI implements a controlled, structured agent architecture to perform policy audits rather than a simple chatbot query. The solution decouples AI orchestration from state access, utilizing:
+PolicyCheck-AI implements a controlled, structured agent architecture to perform policy audits rather than a simple chatbot query. The solution decouples AI orchestration from state access, utilizing:
 - **Structured Planning**: Planner agents outline specific controls to evaluate.
 - **RAG-Backed Ingestion**: Chunks and indexes policies into a vector space with version control.
 - **Deterministic Metrics**: Evaluates retrieval accuracy using mathematical confidence scoring.
@@ -133,7 +133,7 @@ flowchart TD
 
 ## Architecture Components
 
-AuditFlow AI is modularly split into a Python FastAPI backend, a vector retrieval pipeline, a LangGraph multi-agent flow, and a React frontend.
+PolicyCheck-AI is modularly split into a Python FastAPI backend, a vector retrieval pipeline, a LangGraph multi-agent flow, and a React frontend.
 
 ---
 
