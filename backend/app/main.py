@@ -34,7 +34,7 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(
-    title="AuditFlow AI",
+    title="PolicyCheck AI",
     version="1.0.0",
     description="Enterprise-grade AI Compliance & Audit Assistant",
     lifespan=lifespan
@@ -88,5 +88,5 @@ app.include_router(
 def root() -> dict:
     """Root GET endpoint returning a running message."""
     return {
-        "message": "AuditFlow AI Backend Running"
+        "message": "PolicyCheck AI Backend Running"
     }

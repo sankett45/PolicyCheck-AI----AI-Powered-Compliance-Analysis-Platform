@@ -16,5 +16,5 @@ logging.basicConfig(
 )
 
 # Expose the central logger instance
-logger = logging.getLogger("AuditFlow")
-logger.setLevel(logging.INFO)
+logger = logging.getLogger("PolicyCheck AI")
+logger.setLevel(logging.INFO)

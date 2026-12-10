@@ -21,7 +21,7 @@ export default function Navbar({ onToggleSidebar }) {
       case '/reports':
         return 'Synthesized Reports';
       default:
-        return 'AuditFlow AI';
+        return 'PolicyCheck AI';
     }
   };
 

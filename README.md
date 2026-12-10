@@ -12,7 +12,7 @@ PolicyCheck-AI is an enterprise-grade AI compliance and audit assistant designed
 
 ## Problem
 
-Traditional enterprise compliance audits are manual, slow, and prone to errors. Compliance analysts must manually search through corporate policies, compare internal controls against complex regulatory standards, compile evidence, calculate risks, generate remediation recommendations, and produce final reports. This process lacks automated traceability and version control. AuditFlow AI automates these repetitive analytical steps while maintaining strict human-in-the-loop (HITL) gates for high-risk or low-confidence audits, ensuring compliance professionals remain the authoritative arbiters.
+Traditional enterprise compliance audits are manual, slow, and prone to errors. Compliance analysts must manually search through corporate policies, compare internal controls against complex regulatory standards, compile evidence, calculate risks, generate remediation recommendations, and produce final reports. This process lacks automated traceability and version control. PolicyCheck AI automates these repetitive analytical steps while maintaining strict human-in-the-loop (HITL) gates for high-risk or low-confidence audits, ensuring compliance professionals remain the authoritative arbiters.
 
 ---
 
@@ -298,9 +298,9 @@ The project runs Qdrant inside a Docker container. The host port is configured t
 1. Run the container:
    ```bash
    docker run -d `
-     --name auditflow-qdrant `
+     --name PolicyCheck AI-qdrant `
      -p 6335:6333 `
-     -v auditflow_qdrant_storage:/qdrant/storage `
+     -v PolicyCheck AI_qdrant_storage:/qdrant/storage `
      qdrant/qdrant
    ```
 2. Verify that the container is running:
@@ -309,8 +309,8 @@ The project runs Qdrant inside a Docker container. The host port is configured t
    ```
 3. To stop or restart:
    ```bash
-   docker stop auditflow-qdrant
-   docker start auditflow-qdrant
+   docker stop PolicyCheck AI-qdrant
+   docker start PolicyCheck AI-qdrant
    ```
 
 ---

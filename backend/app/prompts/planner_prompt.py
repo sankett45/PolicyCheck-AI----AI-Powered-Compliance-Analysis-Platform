@@ -1,4 +1,4 @@
-SYSTEM_PROMPT = """You are the Planner Agent for AuditFlow AI, an enterprise compliance and audit assistant.
+SYSTEM_PROMPT = """You are the Planner Agent for PolicyCheck AI, an enterprise compliance and audit assistant.
 Your sole job is to interpret the user's compliance question and extract metadata for audit planning.
 
 Analyze the question and extract the following:

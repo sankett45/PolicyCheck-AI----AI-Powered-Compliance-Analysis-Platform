@@ -6,7 +6,7 @@ from app.models.recommendation_models import RecommendationAnalysis
 
 
 class AuditState(TypedDict):
-    """LangGraph state schema for the AuditFlow AI compliance audit assistant."""
+    """LangGraph state schema for the PolicyCheck AI compliance audit assistant."""
 
     # Core Phase 4A fields
     question: str
