@@ -10,7 +10,6 @@ langchain
 langchain-groq
 langchain-text-splitters
 
-qdrant-client
 fastembed
 
 pymupdf
