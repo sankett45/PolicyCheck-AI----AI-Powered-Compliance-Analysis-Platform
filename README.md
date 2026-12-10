@@ -2,7 +2,7 @@
 
 An AI compliance and audit assistant that combines document retrieval, LangGraph multi-agent orchestration, deterministic confidence scoring, human-in-the-loop review, and evidence-backed audit reports.
 
-**Live demo:** [https://YOUR-VERCEL-URL.vercel.app](https://policycheck-ai-woad.vercel.app/)
+**Live demo:** [(https://policycheck-ai-woad.vercel.app/)](https://policycheck-ai-woad.vercel.app/)
 **API docs:** [https://policycheck-ai-ai-powered-compliance.onrender.com/docs](https://policycheck-ai-ai-powered-compliance.onrender.com/docs)
 
 > The app runs on free-tier hosting. If nobody has used it recently, the backend sleeps, so the first request can take around a minute to wake up.
