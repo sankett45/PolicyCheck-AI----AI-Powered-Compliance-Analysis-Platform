@@ -22,7 +22,7 @@ export default function Sidebar({ isOpen, onClose }) {
     <aside className={`sidebar ${isOpen ? 'open' : ''}`}>
       <div className="sidebar-brand">
         <div className="sidebar-title">
-          PolicyCheck AI <span className="logo-highlight">AI</span>
+          PolicyCheck <span className="logo-highlight">AI</span>
         </div>
         <div className="sidebar-subtitle">AI Compliance & Audit</div>
         {isOpen && (
