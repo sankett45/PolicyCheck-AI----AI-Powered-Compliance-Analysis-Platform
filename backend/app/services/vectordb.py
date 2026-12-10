@@ -17,7 +17,7 @@ def _to_vector_literal(vector: List[float]) -> str:
 
 
 class VectorDBService:
-    """Vector store backed by PostgreSQL + pgvector (runs on Neon). Same interface as the old Qdrant service."""
+    """Vector store backed by PostgreSQL + pgvector (runs on Neon). ."""
 
     def __init__(self) -> None:
         self._initialized = False
