@@ -27,10 +27,16 @@ class VectorDBService:
 
         logger.info(f"Initializing QdrantClient targeting {settings.QDRANT_HOST}:{settings.QDRANT_PORT}")
         try:
-            self._client = QdrantClient(
-                host=settings.QDRANT_HOST,
-                port=settings.QDRANT_PORT,
-            )
+                       if settings.QDRANT_URL:
+                self._client = QdrantClient(
+                    url=settings.QDRANT_URL,
+                    api_key=settings.QDRANT_API_KEY or None,
+                )
+            else:
+                self._client = QdrantClient(
+                    host=settings.QDRANT_HOST,
+                    port=settings.QDRANT_PORT,
+                )
             # Verify server connection
             self._client.get_collections()
             logger.info("Successfully verified connection to Qdrant vector database.")
@@ -44,19 +50,17 @@ class VectorDBService:
             self._initialized = False
             raise e
 
-    def _ensure_collection(self) -> None:
-        """Verify if the configured collection exists, and create it using Cosine distance if missing."""
+       def _ensure_collection(self) -> None:
+        """Verify if the configured collection exists, create it if missing, and ensure payload indexes."""
         if not self._client:
             raise ValueError("QdrantClient is not initialized.")
 
         collection_name = settings.QDRANT_COLLECTION
         try:
-            # Check existing collections
             collections_list = self._client.get_collections().collections
             collection_names = [col.name for col in collections_list]
 
             if collection_name not in collection_names:
-                # Retrieve vector dimension dynamically from embeddings_service
                 vector_size = embeddings_service.get_dimension()
                 logger.info(
                     f"Collection '{collection_name}' does not exist. "
@@ -72,6 +76,17 @@ class VectorDBService:
                 logger.info(f"Collection '{collection_name}' created successfully.")
             else:
                 logger.info(f"Collection '{collection_name}' already exists.")
+
+            # Payload indexes make filtered searches work reliably on Qdrant Cloud
+            for field in ("document_type", "document_id", "filename", "document_version"):
+                try:
+                    self._client.create_payload_index(
+                        collection_name=collection_name,
+                        field_name=field,
+                        field_schema=qmodels.PayloadSchemaType.KEYWORD,
+                    )
+                except Exception as idx_err:
+                    logger.warning(f"Payload index for '{field}' not created (may already exist): {idx_err}")
         except Exception as e:
             logger.error(f"Failed to ensure Qdrant collection '{collection_name}': {e}", exc_info=True)
             raise e

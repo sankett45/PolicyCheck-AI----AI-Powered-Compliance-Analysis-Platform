@@ -1,31 +1,21 @@
 fastapi
 uvicorn
-
-langgraph
-langchain
-langchain-groq
-
-qdrant-client
-
-sentence-transformers
-
-pymupdf
-
-python-docx
-
-pandas
-
-sqlalchemy
-
-psycopg2-binary
-
+python-multipart
 python-dotenv
-
 pydantic
 
-tiktoken
+langgraph
+langgraph-checkpoint-postgres
+langchain
+langchain-groq
+langchain-text-splitters
 
-langsmith
+qdrant-client
+fastembed
 
-ragas
-python-multipart
+pymupdf
+python-docx
+
+sqlalchemy
+psycopg2-binary
+psycopg[binary,pool]

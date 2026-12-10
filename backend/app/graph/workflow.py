@@ -1,5 +1,6 @@
 from langgraph.graph import StateGraph, START, END
 from app.graph.state import AuditState
+
 from app.graph.nodes import (
     planner_node,
     retrieval_node,
@@ -74,8 +75,10 @@ workflow.add_edge("report", END)
 
 
 # Set up PostgreSQL checkpointer with InMemory fallback for test suites
+# Set up PostgreSQL checkpointer with InMemory fallback for test suites
 import sys
 from psycopg_pool import ConnectionPool
+from psycopg.rows import dict_row
 from langgraph.checkpoint.postgres import PostgresSaver
 from app.config import settings
 
@@ -87,8 +90,14 @@ else:
         checkpoint_pool = ConnectionPool(
             conninfo=settings.DATABASE_URL,
             min_size=1,
-            max_size=10,
-            kwargs={"autocommit": True}
+            max_size=3,
+            open=True,
+            check=ConnectionPool.check_connection,
+            kwargs={
+                "autocommit": True,
+                "prepare_threshold": 0,
+                "row_factory": dict_row,
+            },
         )
         checkpointer = PostgresSaver(checkpoint_pool)
     except Exception as e:

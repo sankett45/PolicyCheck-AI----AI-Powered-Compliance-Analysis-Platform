@@ -1,7 +1,7 @@
 from fastapi import APIRouter
 from sqlalchemy import text
+from app.config import settings
 from app.database.connection import SessionLocal
-from app.services.llm import llm_service
 from app.services.embeddings import embeddings_service
 from app.services.vectordb import vectordb_service
 from app.utils.logger import logger
@@ -56,16 +56,14 @@ def health() -> dict:
         services["embeddings"] = "failed"
         status = "unhealthy"
 
-    # 4. Groq LLM check
-    try:
-        llm_service.invoke("ping")
+    # 4. Groq: only verify that a key is configured (no LLM call, saves free quota)
+    if settings.GROQ_API_KEY:
         services["groq"] = "connected"
-    except Exception as e:
-        logger.error(f"Healthcheck: Groq LLM check failed: {e}")
+    else:
         services["groq"] = "disconnected"
         status = "unhealthy"
 
     return {
         "status": status,
         "services": services
-    }
+    }

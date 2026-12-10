@@ -11,7 +11,7 @@ from app.api.reports import router as reports_router
 from app.database.connection import engine, Base
 from app.database import schema  # Required to register models with Base.metadata
 from app.utils.logger import logger
-
+from app.config import settings
 
 
 @asynccontextmanager
@@ -40,10 +40,12 @@ app = FastAPI(
     lifespan=lifespan
 )
 
-# Enable Cross-Origin Resource Sharing (CORS)
+# Enable Cross-Origin Resource Sharing (CORS) using the CORS_ORIGINS env variable
+origins = [o.strip() for o in settings.CORS_ORIGINS.split(",") if o.strip()]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # Adjust for production if needed
+    allow_origins=origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -82,15 +84,9 @@ app.include_router(
 )
 
 
-
-
-
-
-
 @app.get("/")
 def root() -> dict:
     """Root GET endpoint returning a running message."""
     return {
         "message": "AuditFlow AI Backend Running"
     }
-

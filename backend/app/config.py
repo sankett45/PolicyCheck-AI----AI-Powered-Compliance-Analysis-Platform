@@ -10,7 +10,7 @@ class Settings:
 
     # -------------------- Groq --------------------
     GROQ_API_KEY: str = os.getenv("GROQ_API_KEY", "")
-    GROQ_MODEL: str = os.getenv("GROQ_MODEL", "qwen/qwen3.6-27b")
+    GROQ_MODEL: str = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
 
     # -------------------- Database --------------------
     DATABASE_URL: str = os.getenv("DATABASE_URL", "")
@@ -18,6 +18,8 @@ class Settings:
     # -------------------- Qdrant --------------------
     QDRANT_HOST: str = os.getenv("QDRANT_HOST", "localhost")
     QDRANT_PORT: int = int(os.getenv("QDRANT_PORT", "6333"))
+    QDRANT_URL: str = os.getenv("QDRANT_URL", "")
+    QDRANT_API_KEY: str = os.getenv("QDRANT_API_KEY", "")
     QDRANT_COLLECTION: str = os.getenv("QDRANT_COLLECTION", "audit_documents")
 
     # -------------------- Embeddings --------------------
@@ -27,13 +29,15 @@ class Settings:
     UPLOAD_DIR: str = os.getenv("UPLOAD_DIR", "data/uploads")
     REPORT_DIR: str = os.getenv("REPORT_DIR", "reports")
 
+    # -------------------- CORS --------------------
+    CORS_ORIGINS: str = os.getenv("CORS_ORIGINS", "*")
+
     # -------------------- Phase 4E Human-in-the-Loop --------------------
     RETRIEVAL_CONFIDENCE_REVIEW_THRESHOLD: float = float(os.getenv("RETRIEVAL_CONFIDENCE_REVIEW_THRESHOLD", "0.50"))
     COMPLIANCE_CONFIDENCE_REVIEW_THRESHOLD: float = float(os.getenv("COMPLIANCE_CONFIDENCE_REVIEW_THRESHOLD", "0.50"))
     CRITICAL_RISK_REQUIRES_REVIEW: bool = os.getenv("CRITICAL_RISK_REQUIRES_REVIEW", "true").lower() == "true"
 
     def __init__(self) -> None:
-
         """Initialize and validate settings."""
         # Ensure directories exist
         os.makedirs(self.UPLOAD_DIR, exist_ok=True)
@@ -41,4 +45,4 @@ class Settings:
 
 
 # Singleton settings object
-settings = Settings()
+settings = Settings()
